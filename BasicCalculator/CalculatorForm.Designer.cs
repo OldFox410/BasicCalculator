@@ -236,19 +236,21 @@ partial class CalculatorForm
         // 
         // resultTextBox
         // 
-        resultTextBox.Location = new Point(12, 12);
+        resultTextBox.Location = new Point(12, 41);
         resultTextBox.Name = "resultTextBox";
         resultTextBox.Size = new Size(208, 23);
         resultTextBox.TabIndex = 24;
         resultTextBox.ReadOnly = true;
+        resultTextBox.TextAlign = HorizontalAlignment.Right;
         // 
         // expresstionTextBox
         // 
-        expresstionTextBox.Location = new Point(12, 41);
+        expresstionTextBox.Location = new Point(12, 12);
         expresstionTextBox.Name = "expresstionTextBox";
         expresstionTextBox.Size = new Size(208, 23);
         expresstionTextBox.TabIndex = 25;
         expresstionTextBox.ReadOnly = true;
+        expresstionTextBox.TextAlign = HorizontalAlignment.Right;
         // 
         // CalculatorForm
         // 

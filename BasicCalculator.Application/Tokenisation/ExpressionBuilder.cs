@@ -31,6 +31,12 @@ public class ExpressionBuilder
         return true;
     }
 
+    public bool Clear() 
+    {
+        _tokens.Clear();
+        return true;
+    }
+
     public bool Addition() => TryAddBinary<AdditionToken>();
 
     public bool Subtraction() => TryAddBinary<SubtractionToken>();
@@ -52,12 +58,14 @@ public class ExpressionBuilder
         return true;
     }
 
-    public void MinusNoContext()
+    public bool MinusNoContext()
     {
         if (ExpectsOperator())
             Subtraction();
         else
             UnaryMinus();
+
+        return true;
     }
 
     public bool Value(double number)
