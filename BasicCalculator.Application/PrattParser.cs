@@ -56,14 +56,14 @@ public class PrattParser
             case UnaryOperationToken unary:
                 var node = unary.TokenNodeFactory() as UnaryOperationNode;
                 if(node == null)
-                    throw new NotImplementedException();
+                    throw new NotImplementedException(unary.GetType().Name);
                 node.Tail = Parse(30);
                 return node;
             case OpenedBracketToken:
                 var expression = Parse(0);
                 Expect<ClosedBracketToken>();
                 return expression;
-            default: throw new InvalidOperationException("Ожидался операнд");
+            default: throw new InvalidOperationException("Ожидался операнд.");
 
 
         }
@@ -85,7 +85,7 @@ public class PrattParser
             var binaryNode = op.TokenNodeFactory() as BinaryOperationNode;
 
             if (binaryNode == null)
-                throw new NotImplementedException();
+                throw new NotImplementedException(op.GetType().Name);
 
             binaryNode.Left = left;
             binaryNode.Right = right;
