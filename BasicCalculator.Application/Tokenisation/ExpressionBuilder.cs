@@ -34,6 +34,7 @@ public class ExpressionBuilder
     public bool Clear() 
     {
         _tokens.Clear();
+        _openedBrackets = 0;
         return true;
     }
 
